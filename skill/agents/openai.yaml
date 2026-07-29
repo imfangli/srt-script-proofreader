@@ -1,4 +1,0 @@
-interface:
-  display_name: "SRT Script Proofreader"
-  short_description: "Proofread SRT text while preserving every timestamp"
-  default_prompt: "Use $srt-script-proofreader to correct this SRT against my narration script while preserving timestamps and removing terminal punctuation."
