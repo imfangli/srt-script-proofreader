@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate that a corrected SRT preserves the source cue structure and timing."""
+"""Validate that a corrected SRT preserves source structure and timing."""
 
 from __future__ import annotations
 

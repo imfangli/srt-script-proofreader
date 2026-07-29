@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-VALIDATOR = REPOSITORY_ROOT / "skill" / "scripts" / "validate_srt_preservation.py"
+VALIDATOR = REPOSITORY_ROOT / "scripts" / "validate_srt_preservation.py"
 SPEC = importlib.util.spec_from_file_location("srt_validator", VALIDATOR)
 assert SPEC and SPEC.loader
 VALIDATOR_MODULE = importlib.util.module_from_spec(SPEC)

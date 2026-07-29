@@ -1,6 +1,8 @@
 ---
 name: srt-script-proofreader
 description: Proofread an ASR-generated SRT against a supplied narration script while preserving cue indices and timestamps, respecting wording that changed during the actual recording, correcting recognition errors and terminology, and removing terminal punctuation from every cue. Use when a user provides an `.srt` file plus an accurate draft or spoken script and requests subtitle correction, calibration, or proofreading.
+license: MIT
+compatibility: Requires Python 3.9 or newer to run the bundled SRT validator.
 ---
 
 # SRT Script Proofreader
@@ -36,7 +38,7 @@ Apply this evidence order:
 5. Preserve cue count, cue order, cue indices, timestamp strings, and valid SRT structure. Keep subtitle line breaks readable; do not add notes, uncertainty markers, Markdown, or commentary inside subtitle text.
 6. Remove all punctuation from the semantic end of every cue, including Chinese and English commas, periods, semicolons, colons, question marks, exclamation marks, enumeration commas, ellipses, and dashes. Preserve punctuation inside a cue. When one or more closing quotation marks or brackets end the cue, remove punctuation immediately before them but retain the closing marks.
 7. Save the result beside the source or in the requested output location as `<source-stem>_corrected.srt`. Encode as UTF-8 and preserve a source UTF-8 BOM when present.
-8. Run `python3 scripts/validate_srt_preservation.py <source.srt> <corrected.srt>` using the script path relative to this skill directory.
+8. Run `python3 scripts/validate_srt_preservation.py <source.srt> <corrected.srt>` from the skill root.
 9. Fix all reported structural, index, timestamp, empty-cue, or terminal-punctuation errors, then rerun validation until it passes.
 10. Return a link to the corrected SRT and briefly state that timestamps were preserved. Mention unresolved ambiguity only outside the file and only when it could materially affect accuracy.
 
